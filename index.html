@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+
+        #all-todo {
+            display: flex;
+            flex-direction: column-reverse;
+            list-style: none;
+            padding: 0;
+        }
+
+     
+         body {
+            background-image: url(./img.png);
+            background-size: cover;
+             background-position: center;
+             background-attachment: fixed;
+             background-repeat: no-repeat;
+
+            
+         }
+         #all-todo li {
+    background: white;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border-left: 4px solid #06b6d4;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+            transition: all 0.3s ease;
+
+}
+
+        #all-todo li:hover {
+            transform: translateX(8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+            border-left-color: #4f46e5;
+        }
+
+        .divide {
+            height: 3px;
+            font-family: Arial, sans-serif;
+            background-color: rgb(32, 112, 147);
+            border: none;
+            box-shadow: 20px 25px 40px rgb(29, 13, 76);
+        }
+
+        header h1 {
+            transition: 0.4s ease;
+        }
+
+        header h1:hover {
+            transform: scale(1.3);
+            box-shadow: 0 0 21px rgb(137, 76, 3);
+            color: rgb(59, 23, 93);
+            text-shadow:
+                0 0 8px rgba(137, 76, 3, 0.8),
+                0 0 16px rgba(137, 76, 3, 0.5);
+        }
+        button:hover {
+            color: black ;
+
+        }
+        /* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .min-h-screen {
+        padding: 20px;
+    }
+
+    .max-w-2xl {
+        padding: 20px !important;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    form button {
+        width: 100%;
+    }
+
+    #T-input {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    #all-todo li {
+        font-size: 16px;
+        word-break: break-word;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .max-w-2xl {
+        padding: 15px !important;
+        border-radius: 20px !important;
+    }
+
+    #T-input {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    form button,
+    .mb-8 button {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    #all-todo li {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 1.2rem !important;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    
+        <div class="min-h-screen flex items-center justify-center px-4">
+
+            <div class="w-full max-w-2xl rounded-3xl shadow-2xl border border-white/20 p-8 
+bg-gradient-to-br from-cyan-100/40 via-white/70 to-indigo-100/40
+backdrop-blur-xl">
+
+            <div class="mb-8">
+                <form onsubmit="addtask(event)" class="flex gap-4">
+
+                    <input type="text" id="T-input" required placeholder=" Add a new task..." class="flex-1 px-6 py-4 text-lg rounded-2xl border-2 border-cyan-300 bg-white shadow-lg focus:outline-none focus:ring-4 focus:ring-cyan-200 focus:border-cyan-500 transition-all duration-300">
+
+                    <button type="submit" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-bold text-lg shadow-lg hover:scale-105 hover:shadow-2xl transition duration-300">
+                        Add
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="mb-8">
+                <button onclick="clearall()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold text-lg shadow-lg hover:scale-[1.02] hover:shadow-2xl transition duration-300" >
+                    🗑️ Clear All Tasks
+                </button>
+            </div>
+
+            <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 shadow-inner">
+
+                <h2 class="text-2xl font-bold text-slate-700 mb-6 text-center">
+                    Today's Tasks
+                </h2>
+
+                <ul id="all-todo" class="space-y-4"></ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>     
